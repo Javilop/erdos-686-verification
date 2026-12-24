@@ -29,3 +29,34 @@ jobs:
           echo "$RUNNER_TEMP/lean-4.34.1-linux/bin" >> "$GITHUB_PATH"
       - name: Verify the two questions, compile all 751 modules, audit axioms and replay from scratch
         run: python3 -u verify.py --jobs 3
+      - name: Run the small examples and negative controls
+        run: python3 -IB -u bundle/controls.py
+      - name: Export the ten goals for a job-local check
+        shell: bash
+        run: |
+          set -euo pipefail
+          ulimit -s 65520
+          python3 -IB -u bundle/replay.py send --case 686 --mathlib "$PWD/.work/mathlib" \
+            --objects "$PWD/.work/obj" --objects "$PWD/.work/questions" --packet "$RUNNER_TEMP/686.lpr"
+          cd "$RUNNER_TEMP"
+          sha256sum 686.lpr > 686.sha256
+      - name: Discard the producer's objects and prepare the receiver library
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$PWD" = "$GITHUB_WORKSPACE"
+          test -d .work/mathlib
+          rm -rf -- .work
+          python3 -IB -u bundle/library.py --case 686 --mode cache --mathlib "$RUNNER_TEMP/receiver-lib"
+      - name: Check the fixed statements in an empty kernel on this runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          ulimit -s 65520
+          test ! -e .work
+          digest=$(cut -d ' ' -f1 "$RUNNER_TEMP/686.sha256")
+          python3 -IB -u bundle/replay.py check --case 686 --mathlib "$RUNNER_TEMP/receiver-lib" \
+            --packet "$RUNNER_TEMP/686.lpr" --sha256 "$digest"
+      - name: Discard the job-local proof data
+        if: always()
+        run: rm -f -- "$RUNNER_TEMP/686.lpr" "$RUNNER_TEMP/686.sha256"

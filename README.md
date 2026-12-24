@@ -46,3 +46,9 @@ The adapted statements in `Questions.lean` are © 2025 The Formal Conjectures Au
 ## Verification credit
 
 Javi Lopez coordinated this check. OpenAI Codex (GPT-6) prepared the verification files and automated tests. The original authors retain full credit for the mathematical result and its formalization. This is a reproducibility check, with no claim to a first solution or to human peer review.
+
+## Additional proof-term check
+
+After the full build, the workflow exports only the proof terms required by the ten checked declarations. It discards the proof build, prepares fresh library files, elaborates [the propositions](bundle/targets/Expected686.lean) and rechecks the terms with a fresh empty kernel. Both steps run on the same hosted machine. This provides a cross-check on the source audit. The workflow retains no proof packet or project object files. The [local instructions](bundle/INTEGRATION.md#produce-686-from-lus-originals) show how to generate and verify the data from ZeHua Lu's sources. The underlying result and formalization remain Lu's.
+
+See [the checker](bundle/README.md), [trust assumptions](bundle/README.md#trust-boundary) and [input format](bundle/FORMAT.md). Javi Lopez coordinated this additional check, prepared with OpenAI Codex (GPT-6). It uses the same Lean kernel as the source audit.

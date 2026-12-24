@@ -80,7 +80,7 @@ def compile_file(name, folder, objdir, source_file=None):
     (LOGS / f"{name}.log").write_text(proc.stdout, encoding="utf-8")
     if proc.returncode or (objdir is not None and not obj.is_file()):
         raise RuntimeError(f"Compilation failed in {name} (exit {proc.returncode})\n{proc.stdout}")
-    check("declaration uses 'sorry'" not in proc.stdout, "Proof gap in " + name)
+    check(not re.search(r"declaration uses ['`]sorry['`]", proc.stdout), "Proof gap in " + name)
     return proc.stdout
 
 

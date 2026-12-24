@@ -1,0 +1,13 @@
+import Questions
+
+-- Modified from © 2025 The Formal Conjectures Authors, Apache-2.0.
+-- These deliberately altered goals must produce exactly two type errors.
+namespace Review686
+
+example (h : ¬ oldMain) : newMain := h
+
+example (h : ¬ oldSquare) :
+    ¬ (∀ N ≥ (2 : ℕ), (IsSquare N) → ∃ k ≥ 1, ∃ n : ℕ, ∃ m ≥ n + k,
+      (N : ℚ) = (∏ i ∈ Finset.Icc 1 k, (m + i)) / (∏ i ∈ Finset.Icc 1 k, (n + i))) := h
+
+end Review686

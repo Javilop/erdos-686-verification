@@ -1,0 +1,7 @@
+.work/
+__pycache__/
+*.pyc
+*.olean*
+*.ir
+*.ilean
+.DS_Store
